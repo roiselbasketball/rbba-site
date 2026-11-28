@@ -1,5 +1,5 @@
 {
-  "miseAJour": "2026-11-28T23:07:39.286030+01:00",
+  "miseAJour": "2026-11-28T23:55:32.695891+01:00",
   "poules": [
     {
       "pouleId": 200000003057512,
@@ -34,11 +34,26 @@
           "pointsContre": 327,
           "difference": -90,
           "points": 7,
+          "evolution": 0
+        },
+        {
+          "logo": "data/logos/200000002676314.png",
+          "rang": 3,
+          "equipe": "BRAY BASKET BALL",
+          "estRBBA": false,
+          "joues": 5,
+          "victoires": 3,
+          "defaites": 1,
+          "forfaits": 0,
+          "pointsPour": 258,
+          "pointsContre": 259,
+          "difference": -1,
+          "points": 7,
           "evolution": 3
         },
         {
           "logo": null,
-          "rang": 3,
+          "rang": 4,
           "equipe": "ROISEL BASKETBALL (BBALL)",
           "estRBBA": true,
           "joues": 5,
@@ -53,22 +68,22 @@
         },
         {
           "logo": "assets/clubs/albert.png",
-          "rang": 4,
+          "rang": 5,
           "equipe": "USO ALBERT AVIATION",
           "estRBBA": false,
-          "joues": 4,
+          "joues": 5,
           "victoires": 2,
-          "defaites": 2,
+          "defaites": 3,
           "forfaits": 0,
-          "pointsPour": 246,
-          "pointsContre": 259,
-          "difference": -13,
-          "points": 6,
+          "pointsPour": 304,
+          "pointsContre": 326,
+          "difference": -22,
+          "points": 7,
           "evolution": -1
         },
         {
           "logo": "assets/clubs/montdidier.png",
-          "rang": 5,
+          "rang": 6,
           "equipe": "BASKET BALL MONTDIDERIEN",
           "estRBBA": false,
           "joues": 5,
@@ -80,26 +95,11 @@
           "difference": -26,
           "points": 6,
           "evolution": -1
-        },
-        {
-          "logo": "data/logos/200000002676314.png",
-          "rang": 6,
-          "equipe": "BRAY BASKET BALL",
-          "estRBBA": false,
-          "joues": 4,
-          "victoires": 2,
-          "defaites": 1,
-          "forfaits": 0,
-          "pointsPour": 191,
-          "pointsContre": 201,
-          "difference": -10,
-          "points": 5,
-          "evolution": 0
         }
       ],
       "source": "ffbb",
-      "journeesJouees": 14,
-      "dernierResultat": "2026-11-28T20:30:00+01:00",
+      "journeesJouees": 15,
+      "dernierResultat": "2026-11-28T21:00:00+01:00",
       "principale": true
     },
     {
