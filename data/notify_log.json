@@ -139,5 +139,11 @@
   "titre": "📸 Nouveau post du RBBA",
   "resultat": 200,
   "reponse": "{\"id\":\"1fe2d39c-4fbc-46a3-ad3b-0dec32986de7\",\"external_id\":null}"
+ },
+ {
+  "quand": "2026-11-28T23:07:46+01:00",
+  "titre": "Défaite du RBBA",
+  "resultat": 200,
+  "reponse": "{\"id\":\"7e28e75b-23be-4d5c-8bb2-9fcbc1625399\",\"external_id\":null}"
  }
 ]

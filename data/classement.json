@@ -1,5 +1,5 @@
 {
-  "miseAJour": "2026-11-28T22:16:22.206799+01:00",
+  "miseAJour": "2026-11-28T23:07:39.286030+01:00",
   "poules": [
     {
       "pouleId": 200000003057512,
@@ -22,23 +22,38 @@
           "evolution": 0
         },
         {
-          "logo": null,
+          "logo": "data/logos/11976.png",
           "rang": 2,
+          "equipe": "CA PERONNE BASKET BALL",
+          "estRBBA": false,
+          "joues": 5,
+          "victoires": 2,
+          "defaites": 3,
+          "forfaits": 0,
+          "pointsPour": 237,
+          "pointsContre": 327,
+          "difference": -90,
+          "points": 7,
+          "evolution": 3
+        },
+        {
+          "logo": null,
+          "rang": 3,
           "equipe": "ROISEL BASKETBALL (BBALL)",
           "estRBBA": true,
-          "joues": 4,
+          "joues": 5,
           "victoires": 2,
-          "defaites": 2,
+          "defaites": 3,
           "forfaits": 0,
-          "pointsPour": 241,
-          "pointsContre": 243,
-          "difference": -2,
-          "points": 6,
-          "evolution": 0
+          "pointsPour": 304,
+          "pointsContre": 322,
+          "difference": -18,
+          "points": 7,
+          "evolution": -1
         },
         {
           "logo": "assets/clubs/albert.png",
-          "rang": 3,
+          "rang": 4,
           "equipe": "USO ALBERT AVIATION",
           "estRBBA": false,
           "joues": 4,
@@ -49,11 +64,11 @@
           "pointsContre": 259,
           "difference": -13,
           "points": 6,
-          "evolution": 0
+          "evolution": -1
         },
         {
           "logo": "assets/clubs/montdidier.png",
-          "rang": 4,
+          "rang": 5,
           "equipe": "BASKET BALL MONTDIDERIEN",
           "estRBBA": false,
           "joues": 5,
@@ -64,22 +79,7 @@
           "pointsContre": 300,
           "difference": -26,
           "points": 6,
-          "evolution": 0
-        },
-        {
-          "logo": "data/logos/11976.png",
-          "rang": 5,
-          "equipe": "CA PERONNE BASKET BALL",
-          "estRBBA": false,
-          "joues": 4,
-          "victoires": 1,
-          "defaites": 3,
-          "forfaits": 0,
-          "pointsPour": 158,
-          "pointsContre": 264,
-          "difference": -106,
-          "points": 5,
-          "evolution": 0
+          "evolution": -1
         },
         {
           "logo": "data/logos/200000002676314.png",
@@ -98,8 +98,8 @@
         }
       ],
       "source": "ffbb",
-      "journeesJouees": 13,
-      "dernierResultat": "2026-11-22T13:30:00+01:00",
+      "journeesJouees": 14,
+      "dernierResultat": "2026-11-28T20:30:00+01:00",
       "principale": true
     },
     {
