@@ -1,5 +1,5 @@
 {
-  "miseAJour": "2026-11-29T01:25:55.056356+01:00",
+  "miseAJour": "2026-11-29T02:51:12.768897+01:00",
   "matchs": [
     {
       "id": "200000014668297",
@@ -16,8 +16,12 @@
       "joue": true,
       "scoreDomicile": 55,
       "scoreExterieur": 69,
-      "lieu": "Lieu à confirmer",
-      "itineraire": null,
+      "lieu": "Gymnase Lamarck, Chemin Croise de la Justice, 80300 Albert",
+      "itineraire": {
+        "google": "https://www.google.com/maps/dir/?api=1&destination=Gymnase%20Lamarck%2C%20Chemin%20Croise%20de%20la%20Justice%2C%2080300%20Albert",
+        "apple": "https://maps.apple.com/?daddr=Gymnase%20Lamarck%2C%20Chemin%20Croise%20de%20la%20Justice%2C%2080300%20Albert",
+        "waze": "https://waze.com/ul?q=Gymnase%20Lamarck%2C%20Chemin%20Croise%20de%20la%20Justice%2C%2080300%20Albert&navigate=yes"
+      },
       "page": "https://roiselbasketball.fr/matchs/200000014668297/",
       "source": "ffbb"
     },
