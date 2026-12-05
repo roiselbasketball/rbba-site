@@ -157,5 +157,17 @@
   "titre": "🏀 Match de coupe samedi au Gymnase de Roisel",
   "resultat": 200,
   "reponse": "{\"id\":\"9a3bb977-9e18-4300-b89b-fa4d2a000b17\",\"external_id\":null}"
+ },
+ {
+  "quand": "2026-12-05T13:00:08+01:00",
+  "titre": "🔥 C'est jour de match",
+  "resultat": 200,
+  "reponse": "{\"id\":\"96160994-5eb1-4738-9ec6-16cc265d9eed\",\"external_id\":null}"
+ },
+ {
+  "quand": "2026-12-05T13:00:09+01:00",
+  "titre": "📸 Nouveau post du RBBA",
+  "resultat": 200,
+  "reponse": "{\"id\":\"f3418020-7d0e-4092-8f14-3366dba8bf7b\",\"external_id\":null}"
  }
 ]
