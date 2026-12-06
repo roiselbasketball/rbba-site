@@ -1,5 +1,5 @@
 {
-  "miseAJour": "2026-12-05T21:21:00.795277+01:00",
+  "miseAJour": "2026-12-06T02:50:22.821120+01:00",
   "poules": [
     {
       "pouleId": 200000003057512,
@@ -11,45 +11,45 @@
           "rang": 1,
           "equipe": "BASKET BALL NESLOIS",
           "estRBBA": false,
-          "joues": 5,
-          "victoires": 5,
+          "joues": 6,
+          "victoires": 6,
           "defaites": 0,
           "forfaits": 0,
-          "pointsPour": 406,
-          "pointsContre": 249,
-          "difference": 157,
-          "points": 10,
-          "evolution": 0
-        },
-        {
-          "logo": "data/logos/11976.png",
-          "rang": 2,
-          "equipe": "CA PERONNE BASKET BALL",
-          "estRBBA": false,
-          "joues": 5,
-          "victoires": 2,
-          "defaites": 3,
-          "forfaits": 0,
-          "pointsPour": 237,
-          "pointsContre": 327,
-          "difference": -90,
-          "points": 7,
+          "pointsPour": 476,
+          "pointsContre": 288,
+          "difference": 188,
+          "points": 12,
           "evolution": 0
         },
         {
           "logo": "data/logos/200000002676314.png",
-          "rang": 3,
+          "rang": 2,
           "equipe": "BRAY BASKET BALL",
           "estRBBA": false,
-          "joues": 5,
-          "victoires": 3,
+          "joues": 6,
+          "victoires": 4,
           "defaites": 1,
           "forfaits": 0,
-          "pointsPour": 258,
-          "pointsContre": 259,
-          "difference": -1,
-          "points": 7,
-          "evolution": 0
+          "pointsPour": 344,
+          "pointsContre": 323,
+          "difference": 21,
+          "points": 9,
+          "evolution": 1
+        },
+        {
+          "logo": "data/logos/11976.png",
+          "rang": 3,
+          "equipe": "CA PERONNE BASKET BALL",
+          "estRBBA": false,
+          "joues": 6,
+          "victoires": 2,
+          "defaites": 4,
+          "forfaits": 0,
+          "pointsPour": 301,
+          "pointsContre": 413,
+          "difference": -112,
+          "points": 8,
+          "evolution": -1
         },
         {
           "logo": null,
@@ -86,20 +86,20 @@
           "rang": 6,
           "equipe": "BASKET BALL MONTDIDERIEN",
           "estRBBA": false,
-          "joues": 5,
+          "joues": 6,
           "victoires": 1,
-          "defaites": 4,
+          "defaites": 5,
           "forfaits": 0,
-          "pointsPour": 274,
-          "pointsContre": 300,
-          "difference": -26,
-          "points": 6,
+          "pointsPour": 313,
+          "pointsContre": 370,
+          "difference": -57,
+          "points": 7,
           "evolution": 0
         }
       ],
       "source": "ffbb",
-      "journeesJouees": 15,
-      "dernierResultat": "2026-11-28T21:00:00+01:00",
+      "journeesJouees": 17,
+      "dernierResultat": "2026-12-05T21:00:00+01:00",
       "principale": true
     },
     {
@@ -123,6 +123,36 @@
           "evolution": 0
         },
         {
+          "equipe": "USO ALBERT AVIATION",
+          "estRBBA": false,
+          "joues": 1,
+          "victoires": 1,
+          "defaites": 0,
+          "forfaits": 0,
+          "pointsPour": 86,
+          "pointsContre": 67,
+          "points": 2,
+          "difference": 19,
+          "rang": 2,
+          "logo": "assets/clubs/albert.png",
+          "evolution": 14
+        },
+        {
+          "equipe": "ROISEL BASKETBALL (BBALL)",
+          "estRBBA": true,
+          "joues": 1,
+          "victoires": 0,
+          "defaites": 1,
+          "forfaits": 0,
+          "pointsPour": 67,
+          "pointsContre": 86,
+          "points": 1,
+          "difference": -19,
+          "rang": 3,
+          "logo": null,
+          "evolution": 10
+        },
+        {
           "equipe": "BASKET BALL MONTDIDERIEN",
           "estRBBA": false,
           "joues": 1,
@@ -133,9 +163,9 @@
           "pointsContre": 20,
           "points": 1,
           "difference": -20,
-          "rang": 2,
+          "rang": 4,
           "logo": "assets/clubs/montdidier.png",
-          "evolution": 0
+          "evolution": -2
         },
         {
           "equipe": "AMICALE NIEVRE BASKET BALL",
@@ -148,9 +178,9 @@
           "pointsContre": 0,
           "points": 0,
           "difference": 0,
-          "rang": 3,
+          "rang": 5,
           "logo": null,
-          "evolution": 0
+          "evolution": -2
         },
         {
           "equipe": "BASKET BALL CLUB DU CONTYNOIS",
@@ -163,9 +193,9 @@
           "pointsContre": 0,
           "points": 0,
           "difference": 0,
-          "rang": 4,
+          "rang": 6,
           "logo": null,
-          "evolution": 0
+          "evolution": -2
         },
         {
           "equipe": "BASKET BALL NESLOIS",
@@ -178,9 +208,9 @@
           "pointsContre": 0,
           "points": 0,
           "difference": 0,
-          "rang": 5,
+          "rang": 7,
           "logo": "assets/clubs/nesle.png",
-          "evolution": 0
+          "evolution": -2
         },
         {
           "equipe": "BASKET BALL VILLERS BRETONNEUX",
@@ -193,9 +223,9 @@
           "pointsContre": 0,
           "points": 0,
           "difference": 0,
-          "rang": 6,
+          "rang": 8,
           "logo": null,
-          "evolution": 0
+          "evolution": -2
         },
         {
           "equipe": "BRAY BASKET BALL",
@@ -208,9 +238,9 @@
           "pointsContre": 0,
           "points": 0,
           "difference": 0,
-          "rang": 7,
+          "rang": 9,
           "logo": null,
-          "evolution": 0
+          "evolution": -2
         },
         {
           "equipe": "CA PERONNE BASKET BALL",
@@ -223,9 +253,9 @@
           "pointsContre": 0,
           "points": 0,
           "difference": 0,
-          "rang": 8,
+          "rang": 10,
           "logo": null,
-          "evolution": 0
+          "evolution": -2
         },
         {
           "equipe": "CHEMINOTS AMIENS SUD B.B.",
@@ -238,9 +268,9 @@
           "pointsContre": 0,
           "points": 0,
           "difference": 0,
-          "rang": 9,
+          "rang": 11,
           "logo": null,
-          "evolution": 0
+          "evolution": -2
         },
         {
           "equipe": "EAL ABBEVILLE",
@@ -253,9 +283,9 @@
           "pointsContre": 0,
           "points": 0,
           "difference": 0,
-          "rang": 10,
+          "rang": 12,
           "logo": null,
-          "evolution": 0
+          "evolution": -2
         },
         {
           "equipe": "ENTENTE VAL D'AUTHIE BASKET BALL",
@@ -268,9 +298,9 @@
           "pointsContre": 0,
           "points": 0,
           "difference": 0,
-          "rang": 11,
+          "rang": 13,
           "logo": null,
-          "evolution": 0
+          "evolution": -2
         },
         {
           "equipe": "ESC LONGUEAU AMIENS MSBB",
@@ -283,24 +313,9 @@
           "pointsContre": 0,
           "points": 0,
           "difference": 0,
-          "rang": 12,
+          "rang": 14,
           "logo": null,
-          "evolution": 0
-        },
-        {
-          "equipe": "ROISEL BASKETBALL (BBALL)",
-          "estRBBA": true,
-          "joues": 0,
-          "victoires": 0,
-          "defaites": 0,
-          "forfaits": 0,
-          "pointsPour": 0,
-          "pointsContre": 0,
-          "points": 0,
-          "difference": 0,
-          "rang": 13,
-          "logo": null,
-          "evolution": 0
+          "evolution": -2
         },
         {
           "equipe": "UNION SPORTIVE DE BOVES BASKET-BALL",
@@ -313,9 +328,9 @@
           "pointsContre": 0,
           "points": 0,
           "difference": 0,
-          "rang": 14,
+          "rang": 15,
           "logo": null,
-          "evolution": 0
+          "evolution": -1
         },
         {
           "equipe": "US BEAUCHAMPS",
@@ -328,28 +343,13 @@
           "pointsContre": 0,
           "points": 0,
           "difference": 0,
-          "rang": 15,
-          "logo": null,
-          "evolution": 0
-        },
-        {
-          "equipe": "USO ALBERT AVIATION",
-          "estRBBA": false,
-          "joues": 0,
-          "victoires": 0,
-          "defaites": 0,
-          "forfaits": 0,
-          "pointsPour": 0,
-          "pointsContre": 0,
-          "points": 0,
-          "difference": 0,
           "rang": 16,
-          "logo": "assets/clubs/albert.png",
-          "evolution": 0
+          "logo": null,
+          "evolution": -1
         }
       ],
       "source": "calcule",
-      "journeesJouees": 1,
+      "journeesJouees": 2,
       "dernierResultat": "2026-12-19T20:30:00+01:00",
       "principale": false
     }
