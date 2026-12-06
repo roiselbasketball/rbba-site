@@ -1,5 +1,5 @@
 {
-  "miseAJour": "2026-12-06T02:50:22.821120+01:00",
+  "miseAJour": "2026-12-06T10:45:38.402663+01:00",
   "poules": [
     {
       "pouleId": 200000003057512,
@@ -34,7 +34,7 @@
           "pointsContre": 323,
           "difference": 21,
           "points": 9,
-          "evolution": 1
+          "evolution": 0
         },
         {
           "logo": "data/logos/11976.png",
@@ -49,7 +49,7 @@
           "pointsContre": 413,
           "difference": -112,
           "points": 8,
-          "evolution": -1
+          "evolution": 0
         },
         {
           "logo": null,
@@ -135,7 +135,7 @@
           "difference": 19,
           "rang": 2,
           "logo": "assets/clubs/albert.png",
-          "evolution": 14
+          "evolution": 0
         },
         {
           "equipe": "ROISEL BASKETBALL (BBALL)",
@@ -150,7 +150,7 @@
           "difference": -19,
           "rang": 3,
           "logo": null,
-          "evolution": 10
+          "evolution": 0
         },
         {
           "equipe": "BASKET BALL MONTDIDERIEN",
@@ -165,7 +165,7 @@
           "difference": -20,
           "rang": 4,
           "logo": "assets/clubs/montdidier.png",
-          "evolution": -2
+          "evolution": 0
         },
         {
           "equipe": "AMICALE NIEVRE BASKET BALL",
@@ -180,7 +180,7 @@
           "difference": 0,
           "rang": 5,
           "logo": null,
-          "evolution": -2
+          "evolution": 0
         },
         {
           "equipe": "BASKET BALL CLUB DU CONTYNOIS",
@@ -195,7 +195,7 @@
           "difference": 0,
           "rang": 6,
           "logo": null,
-          "evolution": -2
+          "evolution": 0
         },
         {
           "equipe": "BASKET BALL NESLOIS",
@@ -210,7 +210,7 @@
           "difference": 0,
           "rang": 7,
           "logo": "assets/clubs/nesle.png",
-          "evolution": -2
+          "evolution": 0
         },
         {
           "equipe": "BASKET BALL VILLERS BRETONNEUX",
@@ -225,7 +225,7 @@
           "difference": 0,
           "rang": 8,
           "logo": null,
-          "evolution": -2
+          "evolution": 0
         },
         {
           "equipe": "BRAY BASKET BALL",
@@ -240,7 +240,7 @@
           "difference": 0,
           "rang": 9,
           "logo": null,
-          "evolution": -2
+          "evolution": 0
         },
         {
           "equipe": "CA PERONNE BASKET BALL",
@@ -255,7 +255,7 @@
           "difference": 0,
           "rang": 10,
           "logo": null,
-          "evolution": -2
+          "evolution": 0
         },
         {
           "equipe": "CHEMINOTS AMIENS SUD B.B.",
@@ -270,7 +270,7 @@
           "difference": 0,
           "rang": 11,
           "logo": null,
-          "evolution": -2
+          "evolution": 0
         },
         {
           "equipe": "EAL ABBEVILLE",
@@ -285,7 +285,7 @@
           "difference": 0,
           "rang": 12,
           "logo": null,
-          "evolution": -2
+          "evolution": 0
         },
         {
           "equipe": "ENTENTE VAL D'AUTHIE BASKET BALL",
@@ -300,7 +300,7 @@
           "difference": 0,
           "rang": 13,
           "logo": null,
-          "evolution": -2
+          "evolution": 0
         },
         {
           "equipe": "ESC LONGUEAU AMIENS MSBB",
@@ -315,7 +315,7 @@
           "difference": 0,
           "rang": 14,
           "logo": null,
-          "evolution": -2
+          "evolution": 0
         },
         {
           "equipe": "UNION SPORTIVE DE BOVES BASKET-BALL",
@@ -330,7 +330,7 @@
           "difference": 0,
           "rang": 15,
           "logo": null,
-          "evolution": -1
+          "evolution": 0
         },
         {
           "equipe": "US BEAUCHAMPS",
@@ -345,7 +345,7 @@
           "difference": 0,
           "rang": 16,
           "logo": null,
-          "evolution": -1
+          "evolution": 0
         }
       ],
       "source": "calcule",
