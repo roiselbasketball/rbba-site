@@ -1,5 +1,5 @@
 {
-  "miseAJour": "2026-12-07T09:51:36.532885+01:00",
+  "miseAJour": "2026-12-07T23:28:36.926764+01:00",
   "matchs": [
     {
       "id": "200000014668297",
@@ -156,7 +156,7 @@
       "rbbaADomicile": false,
       "logoDomicile": "assets/clubs/montdidier.png",
       "logoExterieur": null,
-      "coupEnvoi": "2026-12-19T20:00:00+01:00",
+      "coupEnvoi": "2027-01-03T13:00:00+01:00",
       "joue": false,
       "scoreDomicile": null,
       "scoreExterieur": null,
