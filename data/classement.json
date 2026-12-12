@@ -1,5 +1,5 @@
 {
-  "miseAJour": "2026-12-11T17:34:39.778092+01:00",
+  "miseAJour": "2026-12-12T09:26:38.854461+01:00",
   "poules": [
     {
       "pouleId": 200000003057512,
@@ -11,14 +11,14 @@
           "rang": 1,
           "equipe": "BASKET BALL NESLOIS",
           "estRBBA": false,
-          "joues": 6,
-          "victoires": 6,
+          "joues": 7,
+          "victoires": 7,
           "defaites": 0,
           "forfaits": 0,
-          "pointsPour": 476,
-          "pointsContre": 288,
-          "difference": 188,
-          "points": 12,
+          "pointsPour": 573,
+          "pointsContre": 345,
+          "difference": 228,
+          "points": 14,
           "evolution": 0
         },
         {
@@ -26,14 +26,14 @@
           "rang": 2,
           "equipe": "BRAY BASKET BALL",
           "estRBBA": false,
-          "joues": 6,
+          "joues": 7,
           "victoires": 4,
-          "defaites": 1,
+          "defaites": 2,
           "forfaits": 0,
-          "pointsPour": 344,
-          "pointsContre": 323,
-          "difference": 21,
-          "points": 9,
+          "pointsPour": 401,
+          "pointsContre": 420,
+          "difference": -19,
+          "points": 10,
           "evolution": 0
         },
         {
@@ -98,8 +98,8 @@
         }
       ],
       "source": "ffbb",
-      "journeesJouees": 17,
-      "dernierResultat": "2026-12-05T21:00:00+01:00",
+      "journeesJouees": 18,
+      "dernierResultat": "2026-12-11T20:30:00+01:00",
       "principale": true
     },
     {
