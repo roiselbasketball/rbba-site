@@ -1,12 +1,12 @@
 {
-  "derniereTentative": "2026-12-19T08:03:32.814261+01:00",
+  "derniereTentative": "2026-12-19T14:10:51.416713+01:00",
   "rythme": "hors match (toutes les heures)",
   "club": "ROISEL BASKETBALL (BBALL)",
   "organismeId": "200000002678267",
   "source": "cache",
   "derniereReussite": "2026-12-18T08:22:12.644767+01:00",
   "erreur": "Aucun match trouvé pour le club",
-  "alerte": false,
+  "alerte": true,
   "diagnostic": {
     "poule_salle": "None",
     "poule_equipe1": "None",
