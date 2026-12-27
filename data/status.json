@@ -1,15 +1,13 @@
 {
-  "derniereTentative": "2026-12-27T17:14:31.201189+01:00",
+  "derniereTentative": "2026-12-27T21:47:37.690262+01:00",
   "rythme": "hors match (toutes les heures)",
   "club": "ROISEL BASKETBALL (BBALL)",
   "organismeId": "200000002678267",
-  "source": "cache",
-  "derniereReussite": "2026-12-18T08:22:12.644767+01:00",
-  "erreur": "Aucun match trouvé pour le club",
-  "alerte": true,
+  "source": "ffbb",
+  "derniereReussite": "2026-12-27T21:47:37.690262+01:00",
+  "erreur": null,
+  "alerte": false,
   "diagnostic": {
-    "poule_salle": "None",
-    "poule_equipe1": "None",
-    "rencontre_salle": "891001002620"
+    "rencontre_err": "FFBB access blocked by CDN (403 BunnyCDN WAF). Directus unreachable from this IP; use Meilisearch-backed data."
   }
 }
