@@ -1,5 +1,5 @@
 {
-  "miseAJour": "2026-12-28T08:10:00.018636+01:00",
+  "miseAJour": "2026-12-28T18:53:12.017349+01:00",
   "poules": [
     {
       "pouleId": 200000003057512,
@@ -106,41 +106,10 @@
       "pouleId": 200000003064916,
       "competition": "1/8 COUPE FRANCOIS FAY",
       "poule": "Poule A",
-      "lignes": [
-        {
-          "equipe": "AMICALE NIEVRE BASKET BALL",
-          "estRBBA": false,
-          "joues": 1,
-          "victoires": 1,
-          "defaites": 0,
-          "forfaits": 0,
-          "pointsPour": 72,
-          "pointsContre": 51,
-          "points": 2,
-          "difference": 21,
-          "rang": 1,
-          "logo": null,
-          "evolution": 1
-        },
-        {
-          "equipe": "BASKET BALL NESLOIS",
-          "estRBBA": false,
-          "joues": 1,
-          "victoires": 0,
-          "defaites": 1,
-          "forfaits": 0,
-          "pointsPour": 51,
-          "pointsContre": 72,
-          "points": 1,
-          "difference": -21,
-          "rang": 2,
-          "logo": "assets/clubs/nesle.png",
-          "evolution": 9
-        }
-      ],
-      "source": "calcule",
-      "journeesJouees": 1,
-      "dernierResultat": "2026-12-20T15:00:00+01:00",
+      "lignes": [],
+      "source": "ffbb",
+      "journeesJouees": 0,
+      "dernierResultat": null,
       "principale": false
     }
   ]
