@@ -1,11 +1,5 @@
 [
  {
-  "quand": "2026-11-08T20:26:27+01:00",
-  "titre": "Match de la semaine",
-  "resultat": 200,
-  "reponse": "{\"id\":\"\",\"errors\":[\"All included players are not subscribed\"]}"
- },
- {
   "quand": "2026-11-08T20:30:15+01:00",
   "titre": "Match de la semaine",
   "resultat": 200,
@@ -181,5 +175,11 @@
   "titre": "📸 Nouveau post du RBBA",
   "resultat": 200,
   "reponse": "{\"id\":\"d747b783-6abd-41ce-b5a5-44b70dc960c9\",\"external_id\":null}"
+ },
+ {
+  "quand": "2026-12-30T19:01:43+01:00",
+  "titre": "🏀 Match dimanche à l'extérieur",
+  "resultat": 200,
+  "reponse": "{\"id\":\"adddedb3-ef85-454e-8203-2c48ca6af015\",\"external_id\":null}"
  }
 ]
