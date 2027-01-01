@@ -464,6 +464,50 @@ def finalize_rankings(rankings: list[dict], club_id: str) -> list[dict]:
     return rankings
 
 
+def debut_saison(d: datetime) -> datetime:
+    return datetime(d.year if d.month >= 8 else d.year - 1, 8, 1, tzinfo=PARIS)
+
+
+def fusionner(avant: list[dict], recus: list[dict], now: datetime) -> tuple[list[dict], bool]:
+    """Une réponse FFBB incomplète ne fait jamais perdre un match, un score ou une salle déjà connus (même saison)."""
+    debut, par_id, perdu = debut_saison(now), {m["id"]: dict(m) for m in recus}, False
+    for a in avant:
+        if not a.get("coupEnvoi") or datetime.fromisoformat(a["coupEnvoi"]) < debut or str(a.get("source")) == "manuel":
+            continue
+        n = par_id.get(a["id"])
+        if n is None:
+            par_id[a["id"]] = {**a, "conserve": True}
+            perdu = True
+            continue
+        if a.get("joue") and a.get("scoreDomicile") is not None and n.get("scoreDomicile") is None:
+            n.update({k: a[k] for k in ("joue", "scoreDomicile", "scoreExterieur")})
+            perdu = True
+        if (n.get("lieu") or "Lieu à confirmer") == "Lieu à confirmer" and a.get("lieu") and a["lieu"] != "Lieu à confirmer":
+            n.update({"lieu": a["lieu"], "itineraire": a.get("itineraire")})
+        for k in ("logoDomicile", "logoExterieur"):
+            n[k] = n.get(k) or a.get(k)
+    return sorted(par_id.values(), key=lambda x: x.get("coupEnvoi") or "9999"), perdu
+
+
+def fusionner_classements(avant: list[dict], recus: list[dict], depuis: str | None) -> list[dict]:
+    """Un classement revenu à zéro ou amputé est ignoré : on garde le dernier bon, avec sa date."""
+    total = lambda p: sum((r.get("joues") or 0) for r in p.get("lignes") or [])
+    neufs, out = {p.get("pouleId"): p for p in recus}, []
+    for a in avant:
+        n = neufs.get(a.get("pouleId"))
+        if n is None or total(n) < total(a):
+            out.append({**a, "figeLe": a.get("figeLe") or depuis})
+            neufs.pop(a.get("pouleId"), None)
+    out += list(neufs.values())
+    def score(p):
+        comp = (p.get("competition") or "").upper()
+        return (any(r.get("estRBBA") for r in p.get("lignes") or []), "COUPE" not in comp and "TROPH" not in comp, p.get("dernierResultat") or "")
+    out.sort(key=score, reverse=True)
+    for i, p in enumerate(out):
+        p["principale"] = i == 0
+    return out
+
+
 def fetch_lives(client, matches) -> list[dict]:
     ids = {m["id"] for m in matches}
     out = []
@@ -602,10 +646,17 @@ def due(matches: list[dict], status: dict, now: datetime) -> tuple[bool, str]:
 
 
 # ------------------------------------------------------------------------ main
+def maj_(d: datetime) -> str:
+    return d.isoformat()
+
+
 def run(client=None, force=False) -> int:
     now = now_paris()
     status = load_json(DATA / "status.json", {})
-    previous = load_json(DATA / "matchs.json", {}).get("matchs", [])
+    ancien = load_json(DATA / "matchs.json", {})
+    previous = ancien.get("matchs", [])
+    anciens_cl = load_json(DATA / "classement.json", {}).get("poules", [])
+    partiel = ancien.get("partielDepuis")
     ok, mode = due(previous, status, now)
     if not (ok or force):
         print(f"Rien à faire : {mode}, dernière tentative {status.get('derniereTentative')}")
@@ -624,6 +675,9 @@ def run(client=None, force=False) -> int:
         matches, rankings = build_matches(client, org, poules)
         if not matches:
             raise RuntimeError("Aucun match trouvé pour le club")
+        matches, perdu = fusionner(previous, matches, now)
+        partiel = (partiel or status.get("derniereReussite") or maj_(now)) if perdu else None
+        rankings = fusionner_classements(anciens_cl, rankings, partiel or status.get("derniereReussite"))
         lives = fetch_lives(client, matches)
         status.update({"club": g(org, "nom"), "organismeId": g(org, "id"), "source": "ffbb",
                        "derniereReussite": now.isoformat(), "erreur": None})
@@ -637,7 +691,7 @@ def run(client=None, force=False) -> int:
     matches = apply_manual(matches)
     fill_logos(matches, rankings)
     maj = now.isoformat()
-    save_json(DATA / "matchs.json", {"miseAJour": maj, "matchs": matches})
+    save_json(DATA / "matchs.json", {"miseAJour": maj, **({"partielDepuis": partiel} if partiel else {}), "matchs": matches})
     save_json(DATA / "classement.json", {"miseAJour": maj, "poules": rankings})
     save_json(DATA / "live.json", {"miseAJour": maj, "enDirect": lives})
     (DATA / "agenda-matchs.ics").write_text(build_ics(matches, now), encoding="utf-8", newline="")

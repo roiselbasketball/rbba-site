@@ -447,3 +447,8 @@ table.std tr.me td:first-child{box-shadow:none}
 .alert-sheet .as-btns{grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap}
 .alert-sheet .btn--out{color:#fff;border-color:var(--line-d);background:transparent}
 .alert-sheet .as-help{margin-top:8px;color:#fff}
+
+/* janvier 2027 : matchs suivants dans le bandeau, date d'un classement figé, galerie sans trou */
+.then{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 28px;margin-top:20px;padding-top:18px;border-top:1px solid var(--line-d)}.then p{margin:0;font-weight:600;color:var(--gold,#C8982E)}.then ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 36px}.then li{display:grid;gap:0}.then span{color:var(--mute-d);font-size:.9rem}.then b{font-weight:600}
+.std-fige{margin:10px 0 0;color:var(--mute);font-size:.92rem}
+@media (max-width:700px){.then{grid-template-columns:1fr}.then ul{display:grid;gap:8px}.then li{grid-template-columns:auto minmax(0,1fr);align-items:baseline;gap:12px}.then span{white-space:nowrap}.gallery figure:last-child:nth-child(even){grid-column:span 2;aspect-ratio:16/9}.side .nm{font-size:clamp(.95rem,4.4vw,1.25rem)}}

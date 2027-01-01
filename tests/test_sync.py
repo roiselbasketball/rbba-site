@@ -98,6 +98,21 @@ def main():
     print(ics[:1500])
     print("Fichiers :", sorted(p.name for p in tmp.iterdir()))
     assert (base / "matchs" / "3" / "index.html").exists() and (tmp / "ics" / "3.ics").exists() and (base / "sitemap.xml").exists()
+
+    # 7. réponse FFBB amputée : rien de connu n'est perdu
+    now = S.datetime.fromisoformat("2027-01-01T12:00:00+01:00")
+    av = [{"id": "a", "coupEnvoi": "2026-10-10T20:30:00+02:00", "joue": True, "scoreDomicile": 61, "scoreExterieur": 40, "lieu": "Gymnase"},
+          {"id": "b", "coupEnvoi": "2027-01-03T13:00:00+01:00", "joue": False, "scoreDomicile": None, "lieu": "Salle X", "itineraire": {"google": "g"}},
+          {"id": "vieux", "coupEnvoi": "2026-05-10T20:30:00+02:00", "joue": True, "scoreDomicile": 1, "lieu": "Y"}]
+    r, perdu = S.fusionner(av, [{"id": "b", "coupEnvoi": "2027-01-03T14:00:00+01:00", "joue": False, "scoreDomicile": None, "lieu": "Lieu à confirmer"}], now)
+    assert perdu and [m["id"] for m in r] == ["a", "b"] and r[0]["scoreDomicile"] == 61
+    assert r[1]["lieu"] == "Salle X" and r[1]["coupEnvoi"].startswith("2027-01-03T14")
+    assert S.fusionner(av[1:2], [dict(av[1], scoreDomicile=50, scoreExterieur=60, joue=True)], now)[0][0]["scoreDomicile"] == 50
+    bon, zero = {"pouleId": 1, "lignes": [{"joues": 7}]}, {"pouleId": 1, "lignes": [{"joues": 0}]}
+    c = S.fusionner_classements([bon], [zero], "2026-12-18T08:00:00+01:00")
+    assert c[0]["lignes"][0]["joues"] == 7 and c[0]["figeLe"].startswith("2026-12-18")
+    c = S.fusionner_classements(c, [{"pouleId": 1, "lignes": [{"joues": 8}]}], None)
+    assert c[0]["lignes"][0]["joues"] == 8 and "figeLe" not in c[0]
     print("TOUS LES TESTS OK")
     return tmp
 

@@ -28,6 +28,7 @@
   function dayLong(iso) { var x = d(iso); return JOURS[x.getDay()] + " " + x.getDate() + " " + MOIS_L[x.getMonth()]; }
   function heure(iso) { var x = d(iso); return String(x.getHours()).padStart(2, "0") + "h" + String(x.getMinutes()).padStart(2, "0"); }
   function stamp(iso) { var x = d(iso); return "le " + x.getDate() + " " + MOIS_L[x.getMonth()] + " à " + heure(iso); }
+  function jourMois(iso) { var x = d(iso); return x.getDate() + " " + MOIS_L[x.getMonth()]; }
   function n(v) { return v == null ? "–" : v; }
   function signed(v) { return v == null ? "–" : (v > 0 ? "+" + v : String(v)); }
 
@@ -88,7 +89,7 @@
       '<div class="versus">' + side(m.equipeDomicile, "Domicile", m.logoDomicile) + mid + side(m.equipeExterieur, "Extérieur", m.logoExterieur) + "</div>" +
       '<div class="next-bottom"><p class="venue">' + esc((m.lieu || "").split(",")[0]) + "<small>" + esc((m.lieu || "").split(",").slice(1).join(",").trim()) + "</small></p>" +
       (lv ? "" : '<p class="countdown" aria-label="Compte à rebours"><b data-cd="j">–</b>j <b data-cd="h">–</b>h <b data-cd="m">–</b>min</p>') +
-      '<div class="btns">' + agenda(m, "btn--out-l") + route(m) + "</div></div></div>";
+      '<div class="btns">' + agenda(m, "btn--out-l") + route(m) + "</div></div>" + ensuite(matchs, m) + "</div>";
     if (!lv) {
       var t = d(m.coupEnvoi).getTime();
       var tick = function () {
@@ -97,6 +98,11 @@
       };
       tick(); clearInterval(el._t); el._t = setInterval(tick, 20000);
     }
+  }
+
+  function ensuite(matchs, m) {
+    var l = matchs.filter(function (x) { return !x.joue && x.id !== m.id && d(x.coupEnvoi) > d(m.coupEnvoi); }).slice(0, 3);
+    return l.length ? '<div class="then"><p>Ensuite</p><ul>' + l.map(function (x) { return "<li><span>" + dshort(x.coupEnvoi) + " · " + heure(x.coupEnvoi) + "</span><b>" + (x.rbbaADomicile ? "Reçoit " + esc(nice(x.equipeExterieur)) : "Chez " + esc(nice(x.equipeDomicile))) + "</b></li>"; }).join("") + "</ul></div>" : "";
   }
 
   /* ---------- une ligne de match (résultats et calendrier) ---------- */
@@ -125,14 +131,14 @@
   function renderStandings(el, p, maj, full) {
     var note = $("#std-note");
     if (!p || !p.lignes || !p.lignes.length) { el.innerHTML = '<p class="std-note">Le classement s’affichera après la première journée.</p>'; if (note) note.textContent = ""; return; }
-    if (note) note.innerHTML = '<span class="src">' + (p.source === "calcule" ? "Calculé d’après les scores" : "Officiel FFBB") + "</span>" + esc(p.competition) + (p.poule ? " · " + esc(p.poule) : "") + " · mis à jour " + stamp(maj);
+    if (note) note.innerHTML = '<span class="src">' + (p.source === "calcule" ? "Calculé d’après les scores" : "Officiel FFBB") + "</span>" + esc(p.competition) + (p.poule ? " · " + esc(p.poule) : "") + (p.figeLe ? " · classement au " + jourMois(p.figeLe) : " · mis à jour " + stamp(maj));
     var head = full ? "<th scope=\"col\">#</th><th scope=\"col\">Équipe</th><th scope=\"col\"><abbr title=\"Matchs joués\">J</abbr></th><th scope=\"col\"><abbr title=\"Victoires\">V</abbr></th><th scope=\"col\"><abbr title=\"Défaites\">D</abbr></th><th scope=\"col\"><abbr title=\"Points marqués\">P+</abbr></th><th scope=\"col\"><abbr title=\"Points encaissés\">P-</abbr></th><th scope=\"col\">+/-</th><th scope=\"col\"><abbr title=\"Points au classement\">Pts</abbr></th>"
       : "<th scope=\"col\">#</th><th scope=\"col\">Équipe</th><th scope=\"col\"><abbr title=\"Matchs joués\">J</abbr></th><th scope=\"col\"><abbr title=\"Victoires\">V</abbr></th><th scope=\"col\"><abbr title=\"Défaites\">D</abbr></th><th scope=\"col\"><abbr title=\"Points au classement\">Pts</abbr></th>";
     el.innerHTML = '<div class="tbl-wrap"><table class="std"><thead><tr>' + head + "</tr></thead><tbody>" + p.lignes.map(function (r) {
       var cells = "<td>" + n(r.rang) + evo(r) + '</td><td><span class="team">' + crest(r.equipe, "crest--sm", r.logo) + esc(nice(r.equipe)) + (r.estRBBA ? ' <span class="sr">(RBBA)</span>' : "") + "</span></td><td>" + n(r.joues) + "</td><td>" + n(r.victoires) + "</td><td>" + n(r.defaites) + "</td>";
       if (full) cells += "<td>" + n(r.pointsPour) + "</td><td>" + n(r.pointsContre) + "</td><td>" + signed(r.difference) + "</td>";
       return "<tr" + (r.estRBBA ? ' class="me"' : "") + ">" + cells + '<td class="pts">' + n(r.points) + "</td></tr>";
-    }).join("") + "</tbody>" + (full ? "<caption>" + (p.source === "calcule" ? "Recalculé à partir des scores officiels en attendant la mise à jour FFBB : victoire 2 pts, défaite 1 pt." : "Source : FFBB.") + "</caption>" : "") + "</table></div>";
+    }).join("") + "</tbody>" + (full ? "<caption>" + (p.source === "calcule" ? "Recalculé à partir des scores officiels en attendant la mise à jour FFBB : victoire 2 pts, défaite 1 pt." : "Source : FFBB.") + "</caption>" : "") + "</table></div>" + (p.figeLe ? '<p class="std-fige">Classement au ' + jourMois(p.figeLe) + ". La FFBB ne transmet plus ses mises à jour pour le moment.</p>" : "");
   }
   function tabs() {
     var list = $('[role="tablist"]'); if (!list) return;
@@ -184,7 +190,7 @@
       var matchs = (M.matchs || []).filter(function (m) { return m.coupEnvoi; }), p = mainPoule(C);
       notices(M, L);
       if (page === "home") { renderNext($("#next"), matchs, L); renderResults($("#results"), matchs, L, 3); renderStandings($("#standings"), p, C.miseAJour, false); }
-      else { $("#c-next").textContent = matchs.filter(function (m) { return !m.joue; }).length; $("#c-played").textContent = matchs.filter(function (m) { return m.joue; }).length; renderUpcoming($("#upcoming"), matchs, L); renderResults($("#results"), matchs, L); renderStandings($("#standings"), p, C.miseAJour, true); $("#maj").textContent = "Mis à jour " + stamp(M.miseAJour) + " · source FFBB"; }
+      else { $("#c-next").textContent = matchs.filter(function (m) { return !m.joue; }).length; $("#c-played").textContent = matchs.filter(function (m) { return m.joue; }).length; renderUpcoming($("#upcoming"), matchs, L); renderResults($("#results"), matchs, L); renderStandings($("#standings"), p, C.miseAJour, true); $("#maj").textContent = M.partielDepuis ? "Calendrier et résultats connus au " + jourMois(M.partielDepuis) : "Mis à jour " + stamp(M.miseAJour) + " · source FFBB"; }
       document.dispatchEvent(new CustomEvent("rbba:rendered"));
       return (L.enDirect || []).length > 0;
     }
