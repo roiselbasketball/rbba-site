@@ -347,4 +347,4 @@ html.contrast a:not(.btn){text-decoration:underline}
 html.reduce-motion *{transition:none!important;animation:none!important}
 @media print{.hdr,.ftr,.alerts,.heros-art{display:none}}
 @media (max-width:420px){#h-ph{white-space:nowrap}}
-@media (max-width:360px){table.std th,table.std td{padding-inline:5px}table.std .crest--sm{display:none}table.std td.pts,table.std th:last-child{padding-right:24px}}
+@media (max-width:360px){#photos .head{display:grid;gap:4px}table.std th,table.std td{padding-inline:5px}table.std .crest--sm{display:none}table.std td.pts,table.std th:last-child{padding-right:24px}}
