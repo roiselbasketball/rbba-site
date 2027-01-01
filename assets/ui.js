@@ -131,6 +131,9 @@
       btn.setAttribute("aria-pressed", st === "on" ? "true" : "false");
       say(st === "on" ? "C'est bon : vous recevrez les alertes du RBBA." : "");
     }
+    // le sifflet sonne au moment où les alertes s'activent
+    var avant = state();
+    listeners.push(function (st) { var s = document.querySelector(".sifflet"); if (st === "on" && avant !== "on" && s) { s.classList.add("sonne"); setTimeout(function () { s.classList.remove("sonne"); }, 800); } avant = st; });
     listeners.push(render); render(state());
     btn.addEventListener("click", function () {
       if (state() === "on") { say("Pour couper les alertes : réglages de notifications du téléphone."); return; }

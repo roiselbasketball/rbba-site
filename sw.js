@@ -1,7 +1,7 @@
 /* RBBA – service worker : l'appli s'ouvre même sans réseau (dernières pages et données vues). */
 importScripts("https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js");
-const VERSION = "rbba-v15";
-const SHELL = ["./", "index.html", "matchs.html", "appli.html", "mentions-legales.html", "assets/style.css", "assets/app.js", "assets/ui.js", "assets/logo.webp", "assets/icon-192.png", "manifest.webmanifest"];
+const VERSION = "rbba-v16";
+const SHELL = ["./", "index.html", "matchs.html", "appli.html", "mentions-legales.html", "assets/style.css", "assets/app.js", "assets/ui.js", "assets/logo.webp", "assets/icon-192.png", "assets/polices/archivo.woff2", "assets/polices/graduate.woff2", "assets/lien/heros-tel.webp", "assets/lien/sifflet.webp", "assets/lien/maillot-70.webp", "assets/lien/maillot-90.webp", "assets/lien/etiquette.webp", "manifest.webmanifest"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));

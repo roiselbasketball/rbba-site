@@ -2,7 +2,8 @@
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap">'
+# Polices hébergées sur le site (licence OFL) : aucun appel à Google
+FONTS = '<link rel="preload" href="{p}assets/polices/archivo.woff2" as="font" type="font/woff2" crossorigin>'
 # Coordonnées du Gymnase de Roisel (rue de Cambrai). EXACT = True affiche le repère sur la carte.
 LAT, LON = 49.952727, 3.103363
 EXACT = True
@@ -27,14 +28,14 @@ FB_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path 
 
 def social():
     links = []
-    if INSTAGRAM: links.append(f'<a href="{INSTAGRAM}" target="_blank" rel="noopener">{IG_SVG}<span>Instagram<small>Photos et affiches de match</small></span></a>')
-    if FACEBOOK: links.append(f'<a href="{FACEBOOK}" target="_blank" rel="noopener">{FB_SVG}<span>Facebook<small>Résultats et infos du club</small></span></a>')
+    if INSTAGRAM: links.append(f'<a class="btn btn--out" href="{INSTAGRAM}" target="_blank" rel="noopener">{IG_SVG}Instagram</a>')
+    if FACEBOOK: links.append(f'<a class="btn btn--out" href="{FACEBOOK}" target="_blank" rel="noopener">{FB_SVG}Facebook</a>')
     if not links and not BEHOLD: return ""
     feed = ""
     if BEHOLD:
         feed = (f'<div class="ig-feed"><behold-widget feed-id="{BEHOLD}"></behold-widget></div>'
                 '<script>(()=>{if(window.__bhldScript)return;window.__bhldScript=true;const d=document,s=d.createElement("script");s.type="module";s.src="https://w.behold.so/widget.js";setTimeout(()=>{d.head.append(s);},0);})();</script>')
-    return '<section class="block wrap" id="reseaux" aria-labelledby="h-soc"><div class="head"><h2 id="h-soc">Suivez le RBBA</h2>' + (f'<a class="more" href="{INSTAGRAM}" target="_blank" rel="noopener">@roiselbasketball</a>' if INSTAGRAM else "") + '</div>' + feed + '<div class="social-links">' + "".join(links) + "</div></section>"
+    return '<section class="block wrap" id="reseaux" aria-labelledby="h-soc"><div class="head"><h2 id="h-soc">Suivez le club</h2></div>' + feed + '<div class="social-links">' + "".join(links) + "</div></section>"
 
 
 def onesignal():
@@ -46,18 +47,19 @@ def onesignal():
             'document.dispatchEvent(new CustomEvent("rbba:onesignal"));});</script>')
 
 
-def alerts():
+def alerts(p=""):
     if not ONESIGNAL_APP: return ""
-    return '''<section class="block wrap alerts" id="alertes" aria-labelledby="h-al">
+    return f'''<section class="block alerts" id="alertes" aria-labelledby="h-al">
+  <div class="sifflet" aria-hidden="true"><img src="{p}assets/lien/sifflet.webp" alt="" width="1200" height="880" loading="lazy"></div>
   <div class="alerts-box">
-    <div><h2 id="h-al">Ne manquez aucun match</h2><p>Une alerte le jour du match, le score final dès la fin de la rencontre, et chaque nouveau post Instagram du club. Gratuit, désactivable à tout moment.</p>
-    <p class="alerts-ios" hidden>Sur iPhone : installez d'abord l'appli (bouton « Installer l'appli » en haut), ouvrez-la depuis l'écran d'accueil, puis revenez ici.</p></div>
-    <div class="alerts-act"><button class="btn" type="button" id="alerts-btn">Recevoir les alertes</button><p class="alerts-status" role="status" aria-live="polite"></p></div>
+    <div><h2 id="h-al">Soyez là au coup de sifflet</h2><p>Une alerte le jour du match, puis le score final. Gratuit, et vous coupez quand vous voulez.</p>
+    <p class="alerts-ios" hidden>Sur iPhone, installez d'abord l'appli, ouvrez-la depuis l'écran d'accueil, puis revenez ici.</p>
+    <div class="alerts-act"><button class="btn" type="button" id="alerts-btn">Recevoir les alertes</button><p class="alerts-status" role="status" aria-live="polite"></p></div></div>
   </div>
 </section>'''
 
 
-def head(title, desc, p=""):
+def head(title, desc, p="", plus=""):
     return f'''<!doctype html>
 <html lang="fr">
 <head>
@@ -66,13 +68,13 @@ def head(title, desc, p=""):
 <title>{title}</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="{desc}">
-<meta name="theme-color" content="#121010">
+<meta name="theme-color" content="#DECFAF">
 <link rel="manifest" href="{p}manifest.webmanifest">
 <link rel="icon" href="{p}assets/icon-192.png">
 <link rel="apple-touch-icon" href="{p}assets/apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="RBBA">
-{FONTS}
-<link rel="stylesheet" href="{p}assets/style.css">
+{FONTS.format(p=p)}
+{plus}<link rel="stylesheet" href="{p}assets/style.css">
 <script src="{p}assets/ui.js" defer></script>
 <script src="{p}assets/app.js" defer></script>
 {onesignal()}
@@ -81,13 +83,12 @@ def head(title, desc, p=""):
 
 
 def header(cur, p=""):
-    items = [("matchs.html", "Matchs"), ("matchs.html#classement", "Classement"), ("index.html#licences", "Licences"), ("index.html#gymnase", "Gymnase"), ("#contact", "Contact")]
+    items = [("matchs.html", "Matchs"), ("matchs.html#classement", "Classement"), ("index.html#licences", "Licences"), ("index.html#gymnase", "Gymnase"), ("index.html#alertes", "Alertes"), ("#contact", "Contact")]
     links = "".join(f'<a href="{p if not h.startswith("#") else ""}{h}"{" aria-current=\"page\"" if h == cur else ""}>{l}</a>' for h, l in items)
     return f'''<a class="skip" href="#main">Aller au contenu</a>
-<div class="topbar"><div class="wrap"><span class="long">Licences 2026-2027 : jeunes 70&nbsp;€ · seniors 90&nbsp;€</span><span class="short">Licences 70&nbsp;€ · 90&nbsp;€</span><a href="{HELLOASSO or p + 'index.html#licences'}"{' target="_blank" rel="noopener"' if HELLOASSO else ''}>S'inscrire</a></div></div>
 <header class="hdr">
   <div class="wrap">
-    <a class="brand" href="{p}index.html"><img src="{p}assets/logo.webp" alt="" width="52" height="48"><span>Roisel Basketball<small>RBBA · Seniors DM2</small></span></a>
+    <a class="brand" href="{p}index.html"><img src="{p}assets/logo.webp" alt="" width="52" height="48"><span>Roisel Basketball</span></a>
     <nav class="nav" id="nav" aria-label="Navigation principale">{links}</nav>
     <div class="tools">
       <button class="install-btn" type="button" aria-haspopup="dialog" aria-controls="install-help"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg><span>Installer l'appli</span></button>
@@ -108,7 +109,7 @@ def header(cur, p=""):
     <li>Choisissez <strong>Ajouter à l'écran d'accueil</strong><span>Ou « Installer l'application »</span></li>
     <li>Touchez <strong>Installer</strong><span>L'icône RBBA apparaît avec vos applis</span></li>
   </ol>
-  <button class="btn btn--dark ih-close" type="button">Compris</button>
+  <button class="btn ih-close" type="button">Compris</button>
 </div>
 <div class="a11y" id="a11y" role="dialog" aria-labelledby="a11y-title" hidden>
   <h2 id="a11y-title">Accessibilité</h2>
@@ -122,7 +123,7 @@ def header(cur, p=""):
   <fieldset><legend>Contraste</legend><div class="seg">
     <label><input type="radio" name="a11y-contrast" id="a11y-c1" value="" checked><span>Normal</span></label>
     <label><input type="radio" name="a11y-contrast" id="a11y-c2" value="contrast"><span>Renforcé</span></label></div></fieldset>
-  <button class="btn btn--dark a11y-close" type="button">Fermer</button>
+  <button class="btn a11y-close" type="button">Fermer</button>
 </div>
 <div id="banners"></div>
 '''
@@ -137,14 +138,14 @@ def socials_ftr():
 
 def footer(p=""):
     return f'''<footer class="ftr" id="contact">
+  <div class="etiquette"><img src="{p}assets/lien/etiquette.webp" alt="Étiquette cousue au bout de la bande du maillot : RBBA, cousu à Roisel, Somme" width="1100" height="492" loading="lazy"></div>
   <div class="wrap">
     <div class="ftr-grid">
-      <div class="ftr-brand"><img src="{p}assets/logo.webp" alt="Logo Roisel Basketball" width="72" height="66"><b>Roisel<br>Basketball</b></div>
       <div><h2>Contact</h2><ul><li><a class="tel" href="tel:+33616016765">06 16 01 67 65</a></li><li><a href="mailto:roiselbasketball@gmail.com">roiselbasketball@gmail.com</a></li>{socials_ftr()}</ul></div>
-      <div><h2>Gymnase</h2><ul><li>Gymnase de Roisel</li><li>48 Rue de Cambrai, 80240 Roisel</li><li><a href="https://www.google.com/maps/dir/?api=1&amp;destination={GEO}" target="_blank" rel="noopener">Itinéraire</a></li></ul></div>
       <div><h2>Le site</h2><ul><li><a href="{p}matchs.html">Matchs</a></li><li><a href="{p}matchs.html#classement">Classement</a></li><li><a href="{p}index.html#licences">Licences</a></li><li><a href="{p}appli.html">L'appli RBBA</a></li></ul></div>
+      <div><h2>Gymnase</h2><ul><li>48 Rue de Cambrai</li><li>80240 Roisel</li><li><a href="https://www.google.com/maps/dir/?api=1&amp;destination={GEO}" target="_blank" rel="noopener">Itinéraire</a></li></ul></div>
     </div>
-    <div class="ftr-bottom"><span>© 2026 Roisel Basketball · Données FFBB</span><span><a href="{p}mentions-legales.html">Mentions légales</a> · <a href="{p}mentions-legales.html#confidentialite">Confidentialité</a> · <a href="{p}mentions-legales.html#accessibilite">Accessibilité</a></span></div>
+    <div class="ftr-bottom"><span>© 2026-2027 Roisel Basketball. Données FFBB.</span><span><a href="{p}mentions-legales.html">Mentions légales</a><a href="{p}mentions-legales.html#confidentialite">Confidentialité</a><a href="{p}mentions-legales.html#accessibilite">Accessibilité</a></span></div>
   </div>
 </footer>
 '''
@@ -169,45 +170,43 @@ def gallery():
 '''
 
 
-def hero_style():
-    h = PHOTOS.get("bandeau")
-    return f' style="--photo:url(\'/{h.lstrip("/")}\')"' if h else ""
-
-
 def home():
     return head("RBBA – Roisel Basketball | Club de basket à Roisel (Somme)", "Roisel Basketball (RBBA) : prochain match au Gymnase de Roisel, résultats et classement de l'équipe seniors en DM2, licences jeunes 70 € et seniors 90 €.") + f'''<body data-page="home">
 {header("index.html")}
 <main id="main" tabindex="-1">
-  <section class="next{' has-photo' if PHOTOS.get('bandeau') else ''}"{hero_style()} id="next" aria-label="Prochain match" aria-live="polite"><div class="wrap"><p class="next-top"><b>Prochain match</b></p><div class="versus" style="min-height:150px"></div></div></section>
+  <section class="heros" aria-label="Prochain match">
+    <div class="heros-art"><picture><source media="(max-width:980px)" srcset="assets/lien/heros-tel.webp" width="1000" height="1137"><img src="assets/lien/heros-large.webp" srcset="assets/lien/heros-moyen.webp 1800w, assets/lien/heros-large.webp 2880w" sizes="(min-width:1720px) 1720px, 100vw" width="2880" height="1560" alt="Temps mort : l'équipe du RBBA en maillot ivoire. La bande noire et or du maillot numéro 19 se déroule dans la page." fetchpriority="high"></picture></div>
+    <div class="wrap" id="next" aria-live="polite"><p class="quand">Prochain match</p><h1 class="affiche"><span>Roisel</span><span>Basketball</span></h1></div>
+  </section>
+
+  <div class="block wrap apres-heros" style="padding-bottom:0"><h2 class="sr">Matchs suivants</h2><ul class="dates" id="dates"></ul></div>
 
   <div class="block wrap duo">
     <section aria-labelledby="h-res"><div class="head"><h2 id="h-res">Résultats</h2><a class="more" href="matchs.html#resultats"><span class="lg">Tous les résultats</span><span class="sm">Tous</span></a></div><ul class="games" id="results"></ul></section>
-    <section aria-labelledby="h-std"><div class="head"><h2 id="h-std">Classement DM2</h2><a class="more" href="matchs.html#classement"><span class="lg">Classement complet</span><span class="sm">Complet</span></a></div><div id="standings"></div></section>
+    <section aria-labelledby="h-std"><div class="head"><h2 id="h-std">Classement</h2><a class="more" href="matchs.html#classement"><span class="lg">Classement complet</span><span class="sm">Complet</span></a></div><div id="standings"></div></section>
   </div>
 
-  {social()}
   {alerts()}
 
   <section class="block wrap" id="licences" aria-labelledby="h-lic">
-    <div class="head"><h2 id="h-lic">Licences 2026-2027</h2></div>
+    <div class="head"><h2 id="h-lic">Prenez votre maillot</h2></div>
     <div class="offers">
-      <article class="offer"><h3>Licence jeune</h3><p class="who">Enfants de moins de 12 ans</p><p class="price">70&nbsp;€<small>la saison</small></p><ul><li>Licence FFBB 2026-2027</li><li>Entraînements au Gymnase de Roisel</li></ul>{lic_btns("Inscrire mon enfant", "btn--dark", "Licence%20jeune%202026-2027")}</article>
-      <article class="offer gold"><h3>Licence senior</h3><p class="price">90&nbsp;€<small>la saison</small></p><ul><li>Licence FFBB 2026-2027</li><li>Équipe seniors en DM2</li></ul>{lic_btns("Prendre ma licence", "", "Licence%20senior%202026-2027")}</article>
+      <article class="offer"><img class="maillot" src="assets/lien/maillot-70.webp" alt="" width="1120" height="752" loading="lazy"><h3>Licence jeune, 70&nbsp;€ la saison</h3><p>Pour les moins de 12 ans. Licence FFBB 2026-2027 et entraînements au Gymnase de Roisel.</p>{lic_btns("Inscrire mon enfant", "", "Licence%20jeune%202026-2027")}</article>
+      <article class="offer"><img class="maillot" src="assets/lien/maillot-90.webp" alt="" width="1120" height="752" loading="lazy"><h3>Licence senior, 90&nbsp;€ la saison</h3><p>Licence FFBB 2026-2027, avec l'équipe seniors en DM2.</p>{lic_btns("Prendre ma licence", "", "Licence%20senior%202026-2027")}</article>
     </div>
   </section>
 
   <section class="block wrap" id="gymnase" aria-labelledby="h-gym">
-    <div class="head"><h2 id="h-gym">Le gymnase</h2></div>
     <div class="venue-grid">
       <div class="map">
         <p class="map-fallback">Gymnase de Roisel<br>48 Rue de Cambrai, 80240 Roisel</p>
         <iframe title="Carte : Gymnase de Roisel" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox={LON-0.012}%2C{LAT-0.006}%2C{LON+0.012}%2C{LAT+0.006}&amp;layer=mapnik{MARKER}"></iframe>
       </div>
       <div class="venue-info">
-        <h3>Gymnase de Roisel</h3>
-        <p class="addr">Complexe sportif<br>48 Rue de Cambrai, 80240 Roisel</p>
-        <dl><dt>Matchs à domicile</dt><dd>Le samedi soir · horaires dans le calendrier</dd></dl>
-        <div class="btns"><a class="btn btn--dark" href="https://www.google.com/maps/dir/?api=1&amp;destination={GEO}" target="_blank" rel="noopener">Google Maps</a><a class="btn btn--out" href="https://maps.apple.com/?daddr={GEO}&amp;q=Gymnase%20de%20Roisel" target="_blank" rel="noopener">Apple Plans</a><a class="btn btn--out" href="https://waze.com/ul?ll={GEO}&amp;navigate=yes" target="_blank" rel="noopener">Waze</a></div>
+        <h2 id="h-gym">Gymnase de Roisel</h2>
+        <p class="addr">48 Rue de Cambrai, 80240 Roisel</p>
+        <p>À domicile, on joue le samedi soir.</p>
+        <div class="btns"><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination={GEO}" target="_blank" rel="noopener">Google Maps</a><a class="btn btn--out" href="https://maps.apple.com/?daddr={GEO}&amp;q=Gymnase%20de%20Roisel" target="_blank" rel="noopener">Apple Plans</a><a class="btn btn--out" href="https://waze.com/ul?ll={GEO}&amp;navigate=yes" target="_blank" rel="noopener">Waze</a></div>
         <details class="pick"><summary class="btn btn--out">Ajouter les matchs à mon agenda</summary><div class="menu"><a data-sub="google" href="#" target="_blank" rel="noopener">Google Agenda (Gmail, Android)</a><a data-sub="apple" href="#">iPhone, iPad, Mac</a></div></details>
       </div>
     </div>
@@ -215,9 +214,10 @@ def home():
 
 {gallery()}
 
+  {social()}
+
   <section class="block wrap" id="partenaires" aria-labelledby="h-sp">
-    <div class="head"><h2 id="h-sp">Partenaires</h2></div>
-    <div class="partner-cta"><p><strong>Votre entreprise aux côtés du RBBA</strong><br>Logo sur le site, les affiches de match et au gymnase.</p><a class="btn btn--dark" href="tel:+33616016765">06 16 01 67 65</a></div>
+    <div class="partner-cta"><div><h2 id="h-sp">Votre entreprise avec le RBBA</h2><p>Votre logo sur le site, les affiches de match et au gymnase.</p></div><a class="btn" href="tel:+33616016765">06 16 01 67 65</a></div>
   </section>
 </main>
 {footer()}</body>
@@ -232,7 +232,7 @@ def matchs():
   <section class="page-head">
     <div class="wrap">
       <h1>Matchs</h1>
-      <p id="maj">Seniors · Départementale Masculine 2 · saison 2026-2027</p>
+      <p id="maj">Seniors, Départementale Masculine 2, saison 2026-2027</p>
       <div class="btns"><details class="pick"><summary class="btn">Ajouter les matchs à mon agenda</summary><div class="menu"><a data-sub="google" href="#" target="_blank" rel="noopener">Google Agenda (Gmail, Android)</a><a data-sub="apple" href="#">iPhone, iPad, Mac</a></div></details></div>
       <div class="tabs" role="tablist" aria-label="Matchs">
         <button class="tab" role="tab" id="tab-a-venir" aria-controls="a-venir" aria-selected="true">À venir<span class="count" id="c-next"></span></button>
@@ -258,7 +258,7 @@ def appli():
     return head("L'appli RBBA – installer le site sur son téléphone", "Installer l'appli Roisel Basketball sur iPhone ou Android et ajouter les matchs du RBBA à son agenda.") + f'''<body data-page="appli">
 {header("appli.html")}
 <main id="main" tabindex="-1">
-  <section class="page-head" style="padding-bottom:40px"><div class="wrap"><h1>L'appli RBBA</h1><p>Le site s'installe sur votre téléphone comme une appli. Gratuit, sans App Store ni Google Play.</p><div class="btns"><button class="btn" id="install" type="button" hidden>Installer</button></div></div></section>
+  <section class="page-head seule"><div class="wrap"><h1>L'appli RBBA</h1><p>Le site s'installe sur votre téléphone comme une appli. Gratuit, sans App Store ni Google Play.</p><div class="btns"><button class="btn" id="install" type="button" hidden>Installer</button></div></div></section>
   <section class="block wrap" aria-labelledby="h-inst">
     <div class="head"><h2 id="h-inst">Installer</h2></div>
     <div class="tuto">
@@ -270,8 +270,8 @@ def appli():
   <section class="block wrap" id="agenda" aria-labelledby="h-ag">
     <div class="head"><h2 id="h-ag">Les matchs dans votre agenda</h2></div>
     <div class="tuto">
-      <div class="tuto-card" style="grid-template-columns:1fr"><div><h3>Gmail · Android</h3><ol class="steps"><li>Toucher le bouton</li><li>Confirmer « Ajouter »</li></ol><div class="btns" style="margin-top:16px"><a class="btn btn--dark" data-sub="google" href="#" target="_blank" rel="noopener">Google Agenda</a></div></div></div>
-      <div class="tuto-card" style="grid-template-columns:1fr"><div><h3>iPhone</h3><ol class="steps"><li>Toucher le bouton</li><li>Confirmer « S'abonner »</li></ol><div class="btns" style="margin-top:16px"><a class="btn btn--dark" data-sub="apple" href="#">Calendrier iPhone</a></div></div></div>
+      <div class="tuto-card sans"><div><h3>Gmail, Android</h3><ol class="steps"><li>Toucher le bouton</li><li>Confirmer « Ajouter »</li></ol><div class="btns"><a class="btn" data-sub="google" href="#" target="_blank" rel="noopener">Google Agenda</a></div></div></div>
+      <div class="tuto-card sans"><div><h3>iPhone</h3><ol class="steps"><li>Toucher le bouton</li><li>Confirmer « S'abonner »</li></ol><div class="btns"><a class="btn" data-sub="apple" href="#">Calendrier iPhone</a></div></div></div>
     </div>
     <p class="offers-note">Les horaires modifiés se mettent à jour seuls. Autre agenda : <code data-feed></code><button class="copy" type="button" data-copy="">Copier</button></p>
   </section>
@@ -282,11 +282,20 @@ def appli():
 '''
 
 
+def perdue():
+    return head("Airball – RBBA Roisel Basketball", "Cette page n'existe pas.", "/") + f'''<body data-page="404">
+{header("", "/")}
+<main id="main" tabindex="-1"><section class="wrap air"><h1>Airball</h1><p>Cette page n'existe pas ou a changé d'adresse.</p><a class="btn" href="/index.html">Revenir au prochain match</a></section></main>
+{footer("/")}</body>
+</html>
+'''
+
+
 def legal():
     return head("Mentions légales – RBBA Roisel Basketball", "Mentions légales, confidentialité et accessibilité du site de Roisel Basketball.") + f'''<body data-page="legal">
 {header("")}
 <main id="main" tabindex="-1">
-  <section class="page-head" style="padding-bottom:40px"><div class="wrap"><h1>Mentions légales</h1></div></section>
+  <section class="page-head seule"><div class="wrap"><h1>Mentions légales</h1></div></section>
   <section class="block wrap legal">
     <h2>Éditeur</h2><p>Roisel Basketball (RBBA), association loi 1901. Siège : [adresse], 80240 Roisel. RNA : [à compléter]. Contact : roiselbasketball@gmail.com · 06 16 01 67 65.</p>
     <h2>Directeur de la publication</h2><p>Le président de l'association.</p>
@@ -303,6 +312,6 @@ def legal():
 
 
 if __name__ == "__main__":
-    for name, fn in [("index.html", home), ("matchs.html", matchs), ("appli.html", appli), ("mentions-legales.html", legal)]:
+    for name, fn in [("index.html", home), ("matchs.html", matchs), ("appli.html", appli), ("mentions-legales.html", legal), ("404.html", perdue)]:
         (ROOT / name).write_text(fn(), encoding="utf-8")
     print("pages générées")

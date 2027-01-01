@@ -23,6 +23,9 @@
     var w = nice(name).replace(/\b(Basket|Ball|Basketball|Club|Section|Sport(s|ive)?|De|Du|Des|La|Le|Les|Et)\b/gi, " ").replace(/\s+/g, " ").trim();
     return w || nice(name);
   }
+  // la ville de l'adversaire, comme on la dit au gymnase : « Basket Ball Neslois » → « Nesle »
+  var VILLES = [[/roisel/i, "RBBA"], [/nesl/i, "Nesle"], [/montdid/i, "Montdidier"], [/p[ée]ronne/i, "Péronne"], [/bray/i, "Bray"], [/albert/i, "Albert"]];
+  function ville(name) { var v = VILLES.filter(function (x) { return x[0].test(name || ""); })[0]; return v ? v[1] : short(name); }
   function isRbba(n) { return /roisel/i.test(n || ""); }
   function d(iso) { return new Date(iso); }
   function dayLong(iso) { var x = d(iso); return JOURS[x.getDay()] + " " + x.getDate() + " " + MOIS_L[x.getMonth()]; }
@@ -78,18 +81,16 @@
   function renderNext(el, matchs, L) {
     var cur = matchs.filter(function (m) { return liveFor(L, m); })[0];
     var m = cur || matchs.filter(function (x) { return !x.joue && d(x.coupEnvoi) > new Date(Date.now() - 3 * 3600e3); })[0];
-    if (!m) { el.innerHTML = '<div class="wrap"><p class="next-top"><b>Prochain match</b></p><p style="margin-top:16px">Le calendrier sera publié dès sa programmation par la FFBB.</p></div>'; return; }
+    if (!m) { el.innerHTML = '<p class="quand">Prochain match</p><h1 class="affiche"><span>Roisel</span><span>Basketball</span></h1><p class="venue">Le calendrier sera publié dès sa programmation par la FFBB.</p>'; suite($("#dates"), [], {}); return; }
     var lv = liveFor(L, m);
-    var side = function (nm, tg, lg) { return '<div class="side">' + crest(nm, "", lg) + '<span class="nm">' + esc(nice(nm)) + '</span><span class="tg">' + tg + "</span></div>"; };
-    var mid = lv
-      ? '<div class="mid"><span class="vs">' + esc(lv.periode || "En direct") + '</span><div class="live-score">' + sb(lv.scoreDomicile, lv.scoreDomicile > lv.scoreExterieur, false, "sb--lg") + sb(lv.scoreExterieur, lv.scoreExterieur > lv.scoreDomicile, false, "sb--lg") + "</div></div>"
-      : '<div class="mid"><span class="time">' + heure(m.coupEnvoi) + '</span><span class="vs">VS</span></div>';
-    el.innerHTML = '<div class="wrap">' +
-      '<p class="next-top"><span><b>' + (lv ? "En direct" : "Prochain match") + "</b> · " + esc(comp(m)) + (m.journee ? " · J" + m.journee : "") + "</span><span>" + dayLong(m.coupEnvoi) + "</span></p>" +
-      '<div class="versus">' + side(m.equipeDomicile, "Domicile", m.logoDomicile) + mid + side(m.equipeExterieur, "Extérieur", m.logoExterieur) + "</div>" +
-      '<div class="next-bottom"><p class="venue">' + esc((m.lieu || "").split(",")[0]) + "<small>" + esc((m.lieu || "").split(",").slice(1).join(",").trim()) + "</small></p>" +
-      (lv ? "" : '<p class="countdown" aria-label="Compte à rebours"><b data-cd="j">–</b>j <b data-cd="h">–</b>h <b data-cd="m">–</b>min</p>') +
-      '<div class="btns">' + agenda(m, "btn--out-l") + route(m) + "</div></div>" + ensuite(matchs, m) + "</div>";
+    var rang = function (nm, lg, sc, autre) { return "<span>" + crest(nm, "", lg) + "<span>" + esc(ville(nm)) + "</span>" + (lv ? sb(sc, sc > autre, false) : "") + "</span>"; };
+    var q = dayLong(m.coupEnvoi);
+    el.innerHTML = '<p class="quand">' + (lv ? "En direct, " + esc((lv.periode || "match en cours").toLowerCase()) : q.charAt(0).toUpperCase() + q.slice(1) + ", " + heure(m.coupEnvoi)) + "</p>" +
+      '<h1 class="affiche"><span class="sr">' + (lv ? "Match en direct : " : "Prochain match : ") + "</span>" + rang(m.equipeDomicile, m.logoDomicile, lv && lv.scoreDomicile, lv && lv.scoreExterieur) + '<span class="sr"> reçoit </span>' + rang(m.equipeExterieur, m.logoExterieur, lv && lv.scoreExterieur, lv && lv.scoreDomicile) + "</h1>" +
+      '<p class="venue">' + esc((m.lieu || "").split(",")[0]) + "<small>" + esc((m.lieu || "").split(",").slice(1).join(",").trim()) + "</small></p>" +
+      (lv ? "" : '<p class="countdown" aria-label="Compte à rebours">Dans <b data-cd="j">–</b>j<b data-cd="h">–</b>h<b data-cd="m">–</b>min</p>') +
+      '<div class="btns">' + route(m) + agenda(m) + "</div>";
+    suite($("#dates"), matchs, m);
     if (!lv) {
       var t = d(m.coupEnvoi).getTime();
       var tick = function () {
@@ -100,9 +101,11 @@
     }
   }
 
-  function ensuite(matchs, m) {
-    var l = matchs.filter(function (x) { return !x.joue && x.id !== m.id && d(x.coupEnvoi) > d(m.coupEnvoi); }).slice(0, 3);
-    return l.length ? '<div class="then"><p>Ensuite</p><ul>' + l.map(function (x) { return "<li><span>" + dshort(x.coupEnvoi) + " · " + heure(x.coupEnvoi) + "</span><b>" + (x.rbbaADomicile ? "Reçoit " + esc(nice(x.equipeExterieur)) : "Chez " + esc(nice(x.equipeDomicile))) + "</b></li>"; }).join("") + "</ul></div>" : "";
+  function suite(el, matchs, m) {
+    if (!el) return;
+    var l = matchs.filter(function (x) { return !x.joue && x.id !== m.id && d(x.coupEnvoi) > d(m.coupEnvoi); }).slice(0, 4);
+    el.hidden = !l.length;
+    el.innerHTML = l.map(function (x) { var t = d(x.coupEnvoi); return '<li><span class="jour">' + t.getDate() + '</span><span><b>' + (x.rbbaADomicile ? "Reçoit " + esc(ville(x.equipeExterieur)) : "À " + esc(ville(x.equipeDomicile))) + "</b><small>" + J3[t.getDay()] + " " + t.getDate() + " " + MOIS[t.getMonth()] + ", " + heure(x.coupEnvoi) + "</small></span></li>"; }).join("");
   }
 
   /* ---------- une ligne de match (résultats et calendrier) ---------- */
@@ -111,11 +114,11 @@
     var s1 = lv ? lv.scoreDomicile : m.scoreDomicile, s2 = lv ? lv.scoreExterieur : m.scoreExterieur;
     var hasScore = s1 != null && s2 != null && (m.joue || lv);
     var row = function (nm, s, other, lg) { return '<div class="g-row' + (isRbba(nm) ? " rb" : "") + '">' + crest(nm, "crest--sm", lg) + '<span class="t">' + esc(nice(nm)) + "</span>" + (hasScore ? sb(s, s > other, isRbba(nm)) : "") + "</div>"; };
-    var wl = lv ? '<span class="wl n" title="En direct">•</span>' : o ? '<span class="wl ' + (o === "win" ? "v" : "d") + '" title="' + (o === "win" ? "Victoire" : "Défaite") + '">' + (o === "win" ? "V" : "D") + "</span>" : '<span class="wl n" title="' + (m.rbbaADomicile ? "Domicile" : "Extérieur") + '">' + (m.rbbaADomicile ? "DOM" : "EXT") + "</span>";
-    return '<li class="game"><p class="g-date">' + dshort(m.coupEnvoi) + "<small>" + (hasScore ? (lv ? "En direct" : "Terminé") : heure(m.coupEnvoi)) + (m.journee ? " · J" + m.journee : "") + "</small></p>" + wl +
+    var wl = lv ? '<span class="wl d">En direct</span>' : o ? '<span class="wl ' + (o === "win" ? 'v">Victoire' : 'd">Défaite') + "</span>" : '<span class="wl n">' + (m.rbbaADomicile ? "À domicile" : "À l’extérieur") + "</span>";
+    return '<li class="game"><p class="g-date">' + dshort(m.coupEnvoi) + (hasScore ? "" : "<small>" + heure(m.coupEnvoi) + "</small>") + wl + "</p>" +
       '<div class="g-teams">' + row(m.equipeDomicile, s1, s2, m.logoDomicile) + row(m.equipeExterieur, s2, s1, m.logoExterieur) + "</div>" +
       '<p class="g-info">' + esc((m.lieu || "").split(",")[0]) + "</p>" +
-      '<div class="g-actions">' + (withActions && futur ? agenda(m) + route(m, "btn--dark") : "") + (m.page && !futur ? '<a class="btn btn--out" href="' + esc(m.page) + '">Feuille de match</a>' : "") + "</div></li>";
+      '<div class="g-actions">' + (withActions && futur ? agenda(m) + route(m) : "") + (m.page && !futur ? '<a class="btn btn--out" href="' + esc(m.page) + '">Feuille de match</a>' : "") + "</div></li>";
   }
   function renderResults(el, matchs, L, n0) {
     var list = matchs.filter(function (m) { return m.joue || liveFor(L, m); }).reverse().slice(0, n0 || 99);
@@ -131,7 +134,7 @@
   function renderStandings(el, p, maj, full) {
     var note = $("#std-note");
     if (!p || !p.lignes || !p.lignes.length) { el.innerHTML = '<p class="std-note">Le classement s’affichera après la première journée.</p>'; if (note) note.textContent = ""; return; }
-    if (note) note.innerHTML = '<span class="src">' + (p.source === "calcule" ? "Calculé d’après les scores" : "Officiel FFBB") + "</span>" + esc(p.competition) + (p.poule ? " · " + esc(p.poule) : "") + (p.figeLe ? " · classement au " + jourMois(p.figeLe) : " · mis à jour " + stamp(maj));
+    if (note) note.innerHTML = '<span class="src">' + (p.source === "calcule" ? "Calculé d’après les scores" : "Officiel FFBB") + "</span>" + esc(p.competition) + (p.poule ? ", " + esc(p.poule) : "") + (p.figeLe ? ", classement au " + jourMois(p.figeLe) : ", mis à jour " + stamp(maj));
     var head = full ? "<th scope=\"col\">#</th><th scope=\"col\">Équipe</th><th scope=\"col\"><abbr title=\"Matchs joués\">J</abbr></th><th scope=\"col\"><abbr title=\"Victoires\">V</abbr></th><th scope=\"col\"><abbr title=\"Défaites\">D</abbr></th><th scope=\"col\"><abbr title=\"Points marqués\">P+</abbr></th><th scope=\"col\"><abbr title=\"Points encaissés\">P-</abbr></th><th scope=\"col\">+/-</th><th scope=\"col\"><abbr title=\"Points au classement\">Pts</abbr></th>"
       : "<th scope=\"col\">#</th><th scope=\"col\">Équipe</th><th scope=\"col\"><abbr title=\"Matchs joués\">J</abbr></th><th scope=\"col\"><abbr title=\"Victoires\">V</abbr></th><th scope=\"col\"><abbr title=\"Défaites\">D</abbr></th><th scope=\"col\"><abbr title=\"Points au classement\">Pts</abbr></th>";
     el.innerHTML = '<div class="tbl-wrap"><table class="std"><thead><tr>' + head + "</tr></thead><tbody>" + p.lignes.map(function (r) {
@@ -159,7 +162,7 @@
     var top = $("#banners"); if (!top) return;
     var h = M.exemple ? '<div class="notice">Aperçu : calendrier de novembre réel, scores et classement fictifs. En ligne, tout vient de la FFBB.</div>' : "";
     var l = (L.enDirect || [])[0];
-    if (l) h += '<div class="notice notice--live" role="status">En direct : ' + esc(nice(l.equipeDomicile)) + " " + l.scoreDomicile + " · " + l.scoreExterieur + " " + esc(nice(l.equipeExterieur)) + ' · <a href="matchs.html">suivre</a></div>';
+    if (l) h += '<div class="notice notice--live" role="status">En direct : ' + esc(nice(l.equipeDomicile)) + " " + l.scoreDomicile + " " + l.scoreExterieur + " " + esc(nice(l.equipeExterieur)) + ', <a href="matchs.html">suivre le match</a></div>';
     top.innerHTML = h;
   }
 
@@ -172,6 +175,7 @@
       nav.addEventListener("click", function (e) { if (e.target.closest("a")) setOpen(false); });
       document.addEventListener("keydown", function (e) { if (e.key === "Escape" && nav.classList.contains("open")) { setOpen(false); mb.focus(); } });
     }
+    var hd = $(".hdr"); if (hd) { var colle = function () { hd.classList.toggle("colle", scrollY > 8); }; addEventListener("scroll", colle, { passive: true }); colle(); }
     document.querySelectorAll("[data-copy]").forEach(function (b) {
       b.addEventListener("click", function () { var t = b.getAttribute("data-copy"); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { b.textContent = "Copié"; }, function () { b.textContent = t; }); });
     });
@@ -190,7 +194,7 @@
       var matchs = (M.matchs || []).filter(function (m) { return m.coupEnvoi; }), p = mainPoule(C);
       notices(M, L);
       if (page === "home") { renderNext($("#next"), matchs, L); renderResults($("#results"), matchs, L, 3); renderStandings($("#standings"), p, C.miseAJour, false); }
-      else { $("#c-next").textContent = matchs.filter(function (m) { return !m.joue; }).length; $("#c-played").textContent = matchs.filter(function (m) { return m.joue; }).length; renderUpcoming($("#upcoming"), matchs, L); renderResults($("#results"), matchs, L); renderStandings($("#standings"), p, C.miseAJour, true); $("#maj").textContent = M.partielDepuis ? "Calendrier et résultats connus au " + jourMois(M.partielDepuis) : "Mis à jour " + stamp(M.miseAJour) + " · source FFBB"; }
+      else { $("#c-next").textContent = matchs.filter(function (m) { return !m.joue; }).length; $("#c-played").textContent = matchs.filter(function (m) { return m.joue; }).length; renderUpcoming($("#upcoming"), matchs, L); renderResults($("#results"), matchs, L); renderStandings($("#standings"), p, C.miseAJour, true); $("#maj").textContent = M.partielDepuis ? "Calendrier et résultats connus au " + jourMois(M.partielDepuis) : "Mis à jour " + stamp(M.miseAJour) + ", source FFBB"; }
       document.dispatchEvent(new CustomEvent("rbba:rendered"));
       return (L.enDirect || []).length > 0;
     }

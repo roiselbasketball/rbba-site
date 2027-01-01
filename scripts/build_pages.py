@@ -73,7 +73,7 @@ def match_page(m: dict, poule: dict | None, site_url: str) -> str:
 {B.header("", "../../")}
 <main id="main" tabindex="-1">
   <section class="match-hero"><div class="wrap">
-    <p class="next-top"><span><b>{e(m.get('competition',''))}</b>{' · ' + e(jour) if jour else ''}</span><span>{e(quand)}</span></p>
+    <p class="next-top"><span><b>{e(m.get('competition',''))}</b>{', ' + e(jour) if jour else ''}</span><span>{e(quand)}</span></p>
     <h1 class="sr">{e(dom)} contre {e(ext)}</h1>
     <div class="versus"><div class="side">{crest(dom, m.get("logoDomicile"))}<span class="nm">{e(dom)}</span><span class="tg">Domicile</span></div>{mid}<div class="side">{crest(ext, m.get("logoExterieur"))}<span class="nm">{e(ext)}</span><span class="tg">Extérieur</span></div></div>
     <div class="next-bottom"><p class="venue">{e((m.get('lieu') or '').split(',')[0])}<small>{e(','.join((m.get('lieu') or '').split(',')[1:]).strip())}</small></p><div class="btns">{agenda}{route}</div></div>
