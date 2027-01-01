@@ -50,7 +50,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .ibtn:hover,.install-btn:hover{border-color:var(--encre)}
 .ibtn svg,.install-btn svg{width:20px;height:20px;flex-shrink:0}
 .menu-btn{display:none}
-@media (max-width:980px){
+@media (max-width:1100px){
   :root{--hh:64px}
   .menu-btn{display:inline-flex}
   .tools{margin-left:auto}
@@ -94,7 +94,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .heros .countdown{margin-top:14px}
 .heros .btns{margin-top:18px;max-width:360px}
 .apres-heros{padding-top:clamp(150px,16.4vw,275px)!important}
-@media (max-width:980px){
+@media (max-width:1100px){
   .heros .wrap{min-height:0;padding-bottom:calc(min(100vw,680px)*.865)}
   .heros-art{width:min(100vw,680px);aspect-ratio:1170/1330;transform:translateY(24.06%)}
   .heros .venue,.heros .btns{max-width:none}

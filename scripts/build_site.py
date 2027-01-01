@@ -175,7 +175,7 @@ def home():
 {header("index.html")}
 <main id="main" tabindex="-1">
   <section class="heros" aria-label="Prochain match">
-    <div class="heros-art"><picture><source media="(max-width:980px)" srcset="assets/lien/heros-tel.webp" width="1000" height="1137"><img src="assets/lien/heros-large.webp" srcset="assets/lien/heros-moyen.webp 1800w, assets/lien/heros-large.webp 2880w" sizes="(min-width:1720px) 1720px, 100vw" width="2880" height="1560" alt="Temps mort : l'équipe du RBBA en maillot ivoire. La bande noire et or du maillot numéro 19 se déroule dans la page." fetchpriority="high"></picture></div>
+    <div class="heros-art"><picture><source media="(max-width:1100px)" srcset="assets/lien/heros-tel.webp" width="1000" height="1137"><img src="assets/lien/heros-large.webp" srcset="assets/lien/heros-moyen.webp 1800w, assets/lien/heros-large.webp 2880w" sizes="(min-width:1720px) 1720px, 100vw" width="2880" height="1560" alt="Temps mort : l'équipe du RBBA en maillot ivoire. La bande noire et or du maillot numéro 19 se déroule dans la page." fetchpriority="high"></picture></div>
     <div class="wrap" id="next" aria-live="polite"><p class="quand">Prochain match</p><h1 class="affiche"><span>Roisel</span><span>Basketball</span></h1></div>
   </section>
 
