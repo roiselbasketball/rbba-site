@@ -1,11 +1,5 @@
 [
  {
-  "quand": "2026-11-08T20:38:17+01:00",
-  "titre": "🏀 Match samedi à Bray-sur-Somme",
-  "resultat": 200,
-  "reponse": "{\"id\":\"93f31acd-5fbb-48f9-b46b-d081e8a6924b\",\"external_id\":null}"
- },
- {
   "quand": "2026-11-08T21:12:07+01:00",
   "titre": "🏀 Match samedi à Bray-sur-Somme",
   "resultat": 200,
@@ -181,5 +175,12 @@
   "titre": "📸 Nouveau post du RBBA",
   "resultat": 200,
   "reponse": "{\"id\":\"255501e2-737b-42d6-ac09-50b2bba94aa4\",\"external_id\":null}"
+ },
+ {
+  "quand": "2027-01-02T17:52:15+01:00",
+  "titre": "🏀 Match dimanche à Montdidier",
+  "resultat": 200,
+  "reponse": "{\"id\":\"dd926d03-a89f-47c9-bb8c-18a8dc786da6\",\"external_id\":null}",
+  "cible": "nouveaux abonnés"
  }
 ]
